@@ -6,36 +6,59 @@ import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
 
-    @NotBlank
-    private String nom;
+    @NotBlank(message = "Le nom complet est requis")
+    private String fullName;
 
-    @NotBlank
-    private String prenom;
-
-    @NotBlank
-    private String role;
-
-    @Email
+    @NotBlank(message = "L'email est requis")
+    @Email(message = "Email invalide")
     private String email;
 
-    @NotBlank
-    @Size(min = 6)
-    private String mot_de_passe;
+    @NotBlank(message = "Le mot de passe est requis")
+    @Size(min = 6, message = "Le mot de passe doit contenir au moins 6 caractères")
+    private String password;
+
+    @NotBlank(message = "Le rôle est requis")
+    private String role;
 
 
 
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
+    public RegisterRequest(String fullName, String email, String password, String role) {
+        this.fullName = fullName;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+    }
 
-    public String getPrenom() { return prenom; }
-    public void setPrenom(String prenom) { this.prenom = prenom; }
+    // Getters et Setters
+    public String getFullName() {
+        return fullName;
+    }
 
-    public String getRole() { return role; }
-    public void setRole(String role) { this.role = role; }
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getEmail() {
+        return email;
+    }
 
-    public String getMot_de_passe() { return mot_de_passe; }
-    public void setMot_de_passe(String mot_de_passe) { this.mot_de_passe = mot_de_passe; }
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
 }

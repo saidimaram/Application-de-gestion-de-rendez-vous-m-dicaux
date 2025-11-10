@@ -1,67 +1,62 @@
 package com.example.gestion_rdv.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "user")
 public class User {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_user;
-    private String nom;
-    private String prenom;
-    private String date_naissance;
+    private Long id;
+
+    @Column(name = "full_name", nullable = false)
+    private String fullName;
+
     @Column(nullable = false, unique = true)
     private String email;
-    private String mot_de_passe;
-    private String role;
 
+    @Column(nullable = false)
+    private String password;
 
-    public User(Long id_user, String nom, String prenom, String date_naissance, String email, String mot_de_passe, String role) {
-        this.id_user = id_user;
-        this.nom = nom;
-        this.prenom = prenom;
-        this.date_naissance = date_naissance;
-        this.email = email;
-        this.mot_de_passe = mot_de_passe;
-        this.role = role;
-    }
+    @Column(nullable = false)
+    private String role; // "patient", "doctor", "admin"
 
+    @Column(name = "date_naissance")
+    private LocalDate dateNaissance; // Optionnel, pas dans le form d'inscription
+
+    @Column(name = "created_at")
+    private LocalDate createdAt;
+
+    // Constructeurs
     public User() {
-
+        this.createdAt = LocalDate.now();
     }
 
-
-    public Long getId_user() {
-        return id_user;
+    public User(String fullName, String email, String password, String role) {
+        this.fullName = fullName;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+        this.createdAt = LocalDate.now();
     }
 
-    public void setId_user(Long id_user) {
-        this.id_user = id_user;
+    // Getters et Setters
+    public Long getId() {
+        return id;
     }
 
-    public String getNom() {
-        return nom;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setNom(String nom) {
-        this.nom = nom;
+    public String getFullName() {
+        return fullName;
     }
 
-    public String getPrenom() {
-        return prenom;
-    }
-
-    public void setPrenom(String prenom) {
-        this.prenom = prenom;
-    }
-
-    public String getDate_naissance() {
-        return date_naissance;
-    }
-
-    public void setDate_naissance(String date_naissance) {
-        this.date_naissance = date_naissance;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     public String getEmail() {
@@ -72,12 +67,12 @@ public class User {
         this.email = email;
     }
 
-    public String getMot_de_passe() {
-        return mot_de_passe;
+    public String getPassword() {
+        return password;
     }
 
-    public void setMot_de_passe(String mot_de_passe) {
-        this.mot_de_passe = mot_de_passe;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public String getRole() {
@@ -86,5 +81,28 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public LocalDate getDateNaissance() {
+        return dateNaissance;
+    }
+
+    public void setDateNaissance(LocalDate dateNaissance) {
+        this.dateNaissance = dateNaissance;
+    }
+
+    public LocalDate getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDate createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.createdAt == null) {
+            this.createdAt = LocalDate.now();
+        }
     }
 }
