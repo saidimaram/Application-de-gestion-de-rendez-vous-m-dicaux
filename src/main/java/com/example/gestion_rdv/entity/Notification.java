@@ -1,6 +1,8 @@
 package com.example.gestion_rdv.entity;// entity/Notification.java
 
 import com.example.gestion_rdv.entity.enums.TypeNotification;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -22,6 +24,7 @@ public class Notification {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "destinataire_id", nullable = false)
+    @JsonIgnoreProperties({"notifications", "rendezvous", "password"})
     private Utilisateur destinataire;
 
     @Enumerated(EnumType.STRING)

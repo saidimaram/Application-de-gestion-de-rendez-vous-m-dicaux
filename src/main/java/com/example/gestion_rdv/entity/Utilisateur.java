@@ -1,6 +1,8 @@
 package com.example.gestion_rdv.entity;
 
 import com.example.gestion_rdv.entity.enums.Role;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -30,6 +32,7 @@ public abstract class Utilisateur {
     private String email;
 
     @Column(nullable = false)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     @Column(length = 15)
@@ -49,6 +52,7 @@ public abstract class Utilisateur {
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "destinataire", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Notification> notifications = new ArrayList<>();
 
     @PrePersist

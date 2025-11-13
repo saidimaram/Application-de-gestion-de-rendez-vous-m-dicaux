@@ -1,5 +1,6 @@
 package com.example.gestion_rdv.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 public class Patient extends Utilisateur {
 
     @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<Rendezvous> rendezvous = new ArrayList<>();
 
     public List<Rendezvous> getHistorique() {

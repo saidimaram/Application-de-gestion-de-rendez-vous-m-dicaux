@@ -1,6 +1,8 @@
 package com.example.gestion_rdv.entity;
 
 import com.example.gestion_rdv.entity.enums.EtatRdv;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -28,10 +30,12 @@ public class Rendezvous {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_id", nullable = false)
+    @JsonIgnoreProperties({"rendezvous", "notifications", "password" })
     private Patient patient;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "medecin_id", nullable = false)
+    @JsonIgnoreProperties({"rendezvous", "notifications", "password", "agenda"})
     private Medecin medecin;
 
     @Column(name = "created_at", nullable = false, updatable = false)
