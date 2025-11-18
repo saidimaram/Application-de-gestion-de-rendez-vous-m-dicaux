@@ -2,7 +2,7 @@ package com.example.gestion_rdv.controller;
 
 
 import com.example.gestion_rdv.entity.User;
-import com.example.gestion_rdv.service.UserService;
+import com.example.gestion_rdv.service.Implementations.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
