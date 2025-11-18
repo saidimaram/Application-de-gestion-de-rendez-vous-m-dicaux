@@ -26,6 +26,13 @@ public class Notification {
     @JoinColumn(name = "destinataire_id", nullable = false)
     @JsonIgnoreProperties({"notifications", "rendezvous", "password"})
     private Utilisateur destinataire;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_id")
+    private Patient patient;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "medecin_id")
+    private Medecin medecin;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
