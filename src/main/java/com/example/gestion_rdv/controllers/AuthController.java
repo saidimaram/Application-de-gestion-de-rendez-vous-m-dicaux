@@ -1,31 +1,50 @@
 package com.example.gestion_rdv.controllers;
 
-
-import com.example.gestion_rdv.entity.User;
-import com.example.gestion_rdv.service.Implements.UserService;
+import com.example.gestion_rdv.entity.Patient;
+import com.example.gestion_rdv.service.Implements.UtilisateurService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+        import java.util.Map;
+
 @RestController
-@RequestMapping("/auth")
-@CrossOrigin(origins = "*")
+@RequestMapping("/api/auth")
+@CrossOrigin(origins = "http://localhost:3000")
+@RequiredArgsConstructor
 public class AuthController {
 
-    private final UserService service;
+    private final UtilisateurService utilisateurService;
 
-    public AuthController(UserService service) {
-        this.service = service;
+    /**
+     * Inscription Patient
+     */
+    @PostMapping("/register/patient")
+    public ResponseEntity<Patient> registerPatient(@Valid @RequestBody Patient patient) {
+        Patient saved = utilisateurService.inscrirePatient(patient);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
+    /**
+     * Connexion (Patient ou Médecin)
+     */
+    @PostMapping("/login")
+    public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, String> credentials) {
+        String email = credentials.get("email");
+        String password = credentials.get("password");
 
-    @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody User req) {
-        try {
-            User saved = service.registerUser(req);
-            saved.setMot_de_passe(null); // on cache le mot de passe
-            return ResponseEntity.ok(saved);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        Map<String, Object> response = utilisateurService.login(email, password);
+        return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Vérifier email
+     */
+    @GetMapping("/check-email")
+    public ResponseEntity<Boolean> checkEmail(@RequestParam String email) {
+        boolean exists = utilisateurService.emailExists(email);
+        return ResponseEntity.ok(exists);
     }
 }

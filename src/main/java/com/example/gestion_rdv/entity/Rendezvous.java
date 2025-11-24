@@ -1,78 +1,68 @@
 package com.example.gestion_rdv.entity;
 
+import com.example.gestion_rdv.entity.enums.EtatRdv;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
+@Table(name = "rendezvous")
 @Data
 @NoArgsConstructor
-
 public class Rendezvous {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private LocalDate date;
-    private Boolean state; // confirmé/annulé
+    @Column(nullable = false)
+    private LocalDateTime date;
 
-   // @ManyToOne
-   // private Patient patient;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EtatRdv state;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_id", nullable = false)
+    @JsonIgnoreProperties({"rendezvous", "notifications", "password" })
+    private Patient patient;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "medecin_id", nullable = false)
+    @JsonIgnoreProperties({"rendezvous", "notifications", "password", "agenda"})
     private Medecin medecin;
 
-    @ManyToOne
-    private Agenda agenda;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 
-    public Rendezvous(Long id, LocalDate date, Boolean state, Medecin medecin, Agenda agenda) {
-        this.id = id;
-        this.date = date;
-        this.state = state;
-        this.medecin = medecin;
-        this.agenda = agenda;
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        if (state == null) {
+            state = EtatRdv.EN_ATTENTE;
+        }
     }
 
-    public Long getId() {
-        return id;
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    // Méthodes utilitaires
+    public boolean isPasse() {
+        return date.isBefore(LocalDateTime.now());
     }
 
-    public LocalDate getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
-    public Boolean getState() {
-        return state;
-    }
-
-    public void setState(Boolean state) {
-        this.state = state;
-    }
-
-    public Medecin getMedecin() {
-        return medecin;
-    }
-
-    public void setMedecin(Medecin medecin) {
-        this.medecin = medecin;
-    }
-
-    public Agenda getAgenda() {
-        return agenda;
-    }
-
-    public void setAgenda(Agenda agenda) {
-        this.agenda = agenda;
+    public boolean isModifiable() {
+        return !isPasse() && state != EtatRdv.ANNULE && state != EtatRdv.TERMINE;
     }
 }
