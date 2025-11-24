@@ -3,11 +3,12 @@ package com.example.gestion_rdv.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "user")
+@Table(name = "User")
+@Inheritance(strategy = InheritanceType.JOINED)  // Changed
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_user;
+    private Long idUser;
     private String nom;
     private String prenom;
     private String date_naissance;
@@ -15,16 +16,20 @@ public class User {
     private String email;
     private String mot_de_passe;
     private String role;
+    private String telephone;
+    private String adresse;
 
 
-    public User(Long id_user, String nom, String prenom, String date_naissance, String email, String mot_de_passe, String role) {
-        this.id_user = id_user;
+    public User(Long idUser, String nom, String prenom, String date_naissance, String email, String mot_de_passe, String role) {
+        this.idUser = idUser;
         this.nom = nom;
         this.prenom = prenom;
         this.date_naissance = date_naissance;
         this.email = email;
         this.mot_de_passe = mot_de_passe;
         this.role = role;
+        this.telephone = telephone;
+        this.adresse = adresse;
     }
 
     public User() {
@@ -32,12 +37,12 @@ public class User {
     }
 
 
-    public Long getId_user() {
-        return id_user;
+    public Long getidUser() {
+        return idUser;
     }
 
     public void setId_user(Long id_user) {
-        this.id_user = id_user;
+        this.idUser= idUser;
     }
 
     public String getNom() {
@@ -86,5 +91,21 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getTelephone() {
+        return telephone;
+    }
+
+    public void setTelephone(String telephone) {
+        this.telephone = telephone;
+    }
+
+    public String getAdresse() {
+        return adresse;
+    }
+
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
     }
 }

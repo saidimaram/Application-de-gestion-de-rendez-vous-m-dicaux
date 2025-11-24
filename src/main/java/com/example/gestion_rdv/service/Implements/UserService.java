@@ -1,4 +1,4 @@
-package com.example.gestion_rdv.service.Implementations;
+package com.example.gestion_rdv.service.Implements;
 
 import com.example.gestion_rdv.entity.User;
 

@@ -1,8 +1,8 @@
-package com.example.gestion_rdv.controller;
+package com.example.gestion_rdv.controllers;
 
 
 import com.example.gestion_rdv.entity.User;
-import com.example.gestion_rdv.service.Implementations.UserService;
+import com.example.gestion_rdv.service.Implements.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
